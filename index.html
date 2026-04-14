@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Now</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo-icon ">
+      <!-- Sun logo SVG matching the design -->
+      <img src="./../assets/images/logo.svg" alt="">
+
+    </div>
+    <button class="units-btn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="3" />
+        <path
+          d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+      </svg>
+      Units
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="6 9 12 15 18 9" />
+      </svg>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>How's the sky looking today?</h1>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-row">
+    <div class="search-wrap">
+      <img class="search-icon" src="assets/images/icon-search.svg" alt="">
+      <input class="search-input" type="text" placeholder="Search for a place..." id="searchInput">
+
+    </div>
+    <button class="search-btn" id="searchBtn">Search</button>
+
+  </div>
+  <h2 class="container" id="notFound" ></h2>
+  <div id="errorBox"  style="display: none;" class="container error-box hidden">
+    <img src="./assets/images/icon-error.svg" alt="">
+    <h1>Something went wrong</h1>
+    <p>we couln't connect to the server(API).Please try agin in few moment.</p>
+  <button id="errorBtn"><img src="./assets/images/icon-retry.svg" alt=""> Retry </button>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main" id="main">
+    <div class="left">
+
+      <!-- WEATHER CARD -->
+      <div class="weather-card">
+
+        <!-- SKELETON -->
+        <div class="weather-skeleton hidden" id="weatherSkeleton">
+          <div class="sk-line w-40"></div>
+          <div class="sk-line w-60"></div>
+          <div class="sk-box"></div>
+        </div>
+
+
+        <!-- CONTENT -->
+        <div class="weather-content">
+
+          <div class="dot dot1"></div>
+          <div class="dot dot2"></div>
+          <div class="dot dot3"></div>
+          <div class="dot dot4"></div>
+          <div class="weather-skeleton hidden" id="weatherSkeleton">
+            <div class="sk-line w-40"></div>
+            <div class="sk-line w-60"></div>
+            <div class="sk-box"></div>
+          </div>
+          <div class="weather-left">
+            <div class="city-name" id="cityName"></div>
+            <div class="city-date" id="cityDate"></div>
+          </div>
+
+          <div class="weather-right">
+            <img class="weather-icon-big" id="mainIcon" src="" alt="">
+            <div class="temp-big" id="mainTemp"></div>
+          </div>
+
+        </div>
+      </div>
+      <!-- STATS -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-skeleton hidden"></div>
+          <div class="stat-label">Feels Like</div>
+          <div class="stat-value" id="feelsLike"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Humidity</div>
+          <div class="stat-value" id="humidity"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Wind</div>
+          <div class="stat-value" id="wind"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Precipitation</div>
+          <div class="stat-value" id="precip"></div>
+        </div>
+      </div>
+
+      <!-- DAILY -->
+      <div class="daily-section">
+
+
+
+        <div class="daily-content">
+          <div class="daily-title">Daily forecast</div>
+          <div class="daily-row" id="dailyRow">
+            <div class="day-skeleton hidden"></div>
+            <div class="day-skeleton hidden"></div>
+            <div class="day-skeleton hidden"></div>
+            <div class="day-skeleton hidden"></div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- HOURLY -->
+    <div class="right">
+      <div class="hourly-header">
+        <span class="hourly-title">Hourly forecast</span>
+        <select class="day-select" id="daySelect">
+          <option value="2026-04-11">Tuesday</option>
+          <option>Wednesday</option>
+          <option>Thursday</option>
+          <option>Friday</option>
+          <option>Saturday</option>
+        </select>
+      </div>
+      <div class="hourly-list-wrapper">
+
+        <div class="skeleton hidden"></div>
+
+        <div class="hourly-content">
+          <div class="hourly-list" id="hourlyList">
+            <div class="hour-skeleton hidden"></div>
+            <div class="hour-skeleton hidden"></div>
+            <div class="hour-skeleton hidden"></div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <script src="app.js" defer></script>
+</body>
+
+</html>
